@@ -11,9 +11,18 @@ class OnlineSalesRegisterCollector:
     @property
     def name_items(self):
         return self.__name_items
+   
+    @name_items.setter
+    def name_items(self, value):
+        self.__name_items = value
+   
     @property
     def number_items(self):
         return self.__number_items
+    
+    @number_items.setter 
+    def number_items(self, value): 
+        self.__number_items = value
 
     def add_item_to_cheque(self, name):
         if len(name) == 0 or len(name) > 40:
