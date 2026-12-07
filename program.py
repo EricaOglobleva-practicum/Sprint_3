@@ -54,7 +54,7 @@ class OnlineSalesRegisterCollector:
         twenty_percent_tax =[]
         total = []
         for name in self.name_items:
-            if self.__tax_rate[name] == 0.2:
+            if self.__tax_rate[name] == 20:
                twenty_percent_tax.append(name)
         for name in twenty_percent_tax:
             total.append(self.__item_price[name])
@@ -66,14 +66,13 @@ class OnlineSalesRegisterCollector:
         ten_percent_tax =[]
         total = []
         for name in self.name_items:
-            if self.__tax_rate[name] == 0.1:
+            if self.__tax_rate[name] == 10:
                ten_percent_tax.append(name)
         for name in ten_percent_tax:
                 total.append(self.__item_price[name])
-        amount = sum(total)
         if self.number_items > 10:
-               return amount * 0.9 * 0.1
-        return amount * 0.1
+           return sum(total) * 0.9 * 0.1
+        return sum(total) * 0.1
 
     def total_tax(self):
         return self.twenty_percent_tax_calculation() + self.ten_percent_tax_calculation()
